@@ -8,6 +8,13 @@
 	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
 	- [5. Event Handler](#5-event-handler "Event Handler")
 
+- [Push](#push "Push")
+	- [1. Set Push Token](#1-set-push-token "Set Push Token")
+	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
+	- [3. Get Push Token](#3-get-push-token "Get Push Token")
+	- [4. Rich Push Notifications](#4-rich-push-notifications "Rich Push Notifications")
+	- [5. Silent Push](#5-silent-push "Silent Push")
+
 ## Usage
 ```csharp
 using EmarsysBinding;
@@ -146,15 +153,12 @@ In order to react to an event triggered by push notification or in-app message, 
 public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
 {
   // ...
-  Action<NSString, NSDictionary<NSString, NSObject>?> eventHandler = (eventName, payload) =>
+  Action<NSString, NSDictionary<NSString, NSObject>?> pushEventHandler = (eventName, payload) =>
   {
     string payloadString = payload?.Description ?? "No payload";
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
   };
-  Emarsys.Push.SetEventHandler(eventHandler);
-  Emarsys.Push.SetSilentMessageEventHandler(eventHandler);
-  Emarsys.InApp.SetEventHandler(eventHandler);
-  Emarsys.InApp.SetOnEventActionEventHandler(eventHandler);
+  Emarsys.Push.SetEventHandler(pushEventHandler);
   // ...
   return base.FinishedLaunching(application, launchOptions);
 }
@@ -166,15 +170,94 @@ In order to react to an event triggered by push notification or in-app message, 
 public override void OnCreate()
 {
   // ...
-  Action<Context, string, JSONObject?> eventHandler = (context, eventName, payload) =>
+  Action<Context, string, JSONObject?> pushEventHandler = (context, eventName, payload) =>
   {
     string payloadString = payload?.ToString() ?? "No payload";
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
   };
-  Emarsys.Push.SetEventHandler(eventHandler);
-  Emarsys.Push.SetSilentMessageEventHandler(eventHandler);
-  Emarsys.InApp.SetEventHandler(eventHandler);
-  Emarsys.InApp.SetOnEventActionEventHandler(eventHandler);
+  Emarsys.Push.SetEventHandler(pushEventHandler);
   // ...
 }
 ```
+
+## Push
+
+### 1. Set Push Token
+
+### Android
+The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However, if you have your custom implementation of `MessagingService`, please use the `SetPushToken()` method, to set the push token.
+
+### iOS
+The push token should be set natively when it arrives in `RegisteredForRemoteNotifications` in the `AppDelegate.cs`:
+```csharp
+public async void RegisteredForRemoteNotifications(UIApplication application, NSData deviceToken)
+{
+  var error = await Emarsys.Push.SetPushToken(deviceToken);
+}
+```
+
+### 2. Clear Push Token
+
+If you want to remove pushToken for the Contact, please use the `ClearPushToken()` method.
+
+```csharp
+var error = await Emarsys.Push.ClearPushToken();
+```
+
+### 3. Get Push Token
+
+If you want to get the push token for the contact, please use the `GetPushToken()` method.
+
+```javascript
+var error = await Emarsys.Push.GetPushToken();
+```
+
+### 4. Rich Push Notifications
+
+### iOS
+
+Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
+
+1. Create a notification extension target
+2. Reference to Emarsys Binding project
+```xml
+<ItemGroup>
+  <ProjectReference Include="..\common\Public\Emarsys.Binding.csproj" />
+</ItemGroup>
+```
+3. Import Emarsys Binding
+```csharp
+using EmarsysBinding;
+```
+4. Implement Emarsys `DidReceiveNotificationRequest`
+```csharp
+public override void DidReceiveNotificationRequest(UNNotificationRequest request, Action<UNNotificationContent> contentHandler)
+{
+  Emarsys.Push.DidReceiveNotificationRequest(request, contentHandler);
+}
+```
+5. Implement Emarsys `TimeWillExpire`
+```csharp
+public override void TimeWillExpire()
+{
+  Emarsys.Push.TimeWillExpire();
+}
+```
+**NOTE: The constructor should not contain any initialization logic.**
+
+### 5. Silent Push
+
+To be able to handle silent push, call set the event handle on the `FinishedLaunching` method in the `AppDelegate.cs`.
+
+```csharp
+public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
+{
+  Action<NSString, NSDictionary<NSString, NSObject>?> silentPushEventHandler = (eventName, payload) =>
+  {
+    string payloadString = payload?.Description ?? "No payload";
+    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+  };
+  Emarsys.Push.SetSilentMessageEventHandler(silentPushEventHandler);
+}
+```
+
