@@ -153,12 +153,11 @@ In order to react to an event triggered by push notification or in-app message, 
 public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
 {
   // ...
-  Action<NSString, NSDictionary<NSString, NSObject>?> pushEventHandler = (eventName, payload) =>
+  Emarsys.Push.SetEventHandler((eventName, payload) => 
   {
     string payloadString = payload?.Description ?? "No payload";
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
-  };
-  Emarsys.Push.SetEventHandler(pushEventHandler);
+  });
   // ...
   return base.FinishedLaunching(application, launchOptions);
 }
@@ -170,12 +169,11 @@ In order to react to an event triggered by push notification or in-app message, 
 public override void OnCreate()
 {
   // ...
-  Action<Context, string, JSONObject?> pushEventHandler = (context, eventName, payload) =>
+  Emarsys.Push.SetEventHandler((context, eventName, payload) => 
   {
     string payloadString = payload?.ToString() ?? "No payload";
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
-  };
-  Emarsys.Push.SetEventHandler(pushEventHandler);
+  });
   // ...
 }
 ```
@@ -252,12 +250,10 @@ To be able to handle silent push, call set the event handle on the `FinishedLaun
 ```csharp
 public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
 {
-  Action<NSString, NSDictionary<NSString, NSObject>?> silentPushEventHandler = (eventName, payload) =>
+  Emarsys.Push.SetSilentMessageEventHandler((eventName, payload) => 
   {
-    string payloadString = payload?.Description ?? "No payload";
-    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
-  };
-  Emarsys.Push.SetSilentMessageEventHandler(silentPushEventHandler);
+    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
+  });
 }
 ```
 
