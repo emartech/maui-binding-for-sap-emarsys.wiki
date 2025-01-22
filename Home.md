@@ -354,3 +354,93 @@ inlineInAppView.SetCloseListener(() =>
 });
 ```
 
+## Predict
+
+We won't go into the details to introduce how Predict works, and what its capabilities are, rather we aim to explain the mapping between the Predict commands and our interface. Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-availabilityzone) for more information.
+
+### 1. Initialization
+
+To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK. In order to track Predict events, you can use the methods available on our Predict interface.
+
+### 2. Track Cart
+
+When you want to track the cart items in the basket, you can call the `TrackCart` method with a list of `CartItems`. `CartItem` is an interface that can be used in your application for your own `CartItems` and then simply use the same items with the SDK.
+
+```csharp
+List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
+{
+  new EMSPredictCartItem("item1", 1.1, 1.0),
+  new EMSPredictCartItem("item2", 2.2, 2.0)
+};
+Emarsys.Predict.TrackCart(items);
+```
+
+When you want to track empty basket.
+
+```csharp
+List<EMSPredictCartItem> emptyCartItems = new List<EMSPredictCartItem>();
+Emarsys.Predict.TrackCart(emptyCartItems);
+```
+
+### 3. Track Purchase
+
+To report a purchase event, you should call `TrackPurchase` with the items purchased and with an `orderId`.
+
+```csharp
+string orderId = "order1";
+List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
+{
+  new EMSPredictCartItem("item1", 1.1, 1.0),
+  new EMSPredictCartItem("item2", 2.2, 2.0)
+};
+Emarsys.Predict.TrackPurchase(orderId, items);
+```
+
+To report a purchase event with empty basket.
+
+```csharp
+string orderId = "order1";
+List<EMSPredictCartItem> emptyCartItems = new List<EMSPredictCartItem>();
+Emarsys.Predict.TrackPurchase(orderId, emptyCartItems);
+```
+
+### 4. Track Item View
+
+If an item was viewed, use the `TrackItemView` method with an `itemId` as required parameter.
+
+```csharp
+string itemId = "item1";
+Emarsys.Predict.TrackItemView(itemId);
+```
+
+### 5. Track Category View
+
+When the user navigates between the categories, you should call `TrackCategoryView` in every navigation. Be aware to send `categoryPath` in the required format. Please visit Predict's documentation for more information.
+
+```csharp
+string categoryPath = "Bikes > Road Bikes";
+Emarsys.Predict.TrackCategoryView(categoryPath);
+```
+
+### 6. Track Search Term
+
+To report search terms entered by the contact, use `TrackSearchTerm` method.
+
+```csharp
+string searchTerm = "search";
+Emarsys.Predict.TrackSearchTerm(searchTerm);
+```
+
+### 7. Track Tag
+
+To track custom tags, use the `TrackTag` method, where, the `eventName` parameter is required, but the `tagAttributes` is optional.
+
+```javascript
+string tag = "tag";
+Dictionary<string, string> attributes = new Dictionary<string, string>
+{
+  { "key1", "value1" },
+  { "key2", "value2" }
+};
+Emarsys.Predict.TrackTag(tag, attributes);
+```
