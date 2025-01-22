@@ -15,6 +15,14 @@
 	- [4. Rich Push Notifications](#4-rich-push-notifications "Rich Push Notifications")
 	- [5. Silent Push](#5-silent-push "Silent Push")
 
+- [InApp](#inapp "InApp")
+	- [1. Overlay InApp](#1-overlay-inapp "Overlay InApp")
+		- [1.1. Pause](#11-pause "Pause")
+		- [1.2. Resume](#12-resume "Resume")
+	- [2. Inline InApp](#2-inline-inapp "Inline InApp")
+		- [2.1. Load InApp](#21-load-inapp "Load InApp")
+		- [2.2. Inline In-App Event Handler](#22-inline-inapp-event-hanlder "Inline In-App Event Handler")
+
 ## Usage
 ```csharp
 using EmarsysBinding;
@@ -247,6 +255,7 @@ public override void TimeWillExpire()
 
 To be able to handle silent push, call set the event handle on the `FinishedLaunching` method in the `AppDelegate.cs`.
 
+### iOS
 ```csharp
 public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
 {
@@ -255,5 +264,93 @@ public override bool FinishedLaunching(UIApplication application, NSDictionary l
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
   });
 }
+```
+
+### Android
+To be able to handle silent push, call set the event handle on the `OnCreate` method in the `MainApplication.cs`.
+```csharp
+public override void OnCreate()
+{
+  Emarsys.Push.SetSilentMessageEventHandler((eventName, payload) => 
+  {
+    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
+  });
+}
+```
+
+## InApp
+
+### 1. Overlay In-App
+
+#### 1.1. Pause
+
+When a critical activity starts and should not be interrupted by In-App, use pause to pause method.
+
+```csharp
+Emarsys.InApp.Pause();
+```
+
+#### 1.2. Resume
+
+In order to show In-App messages after being paused, use the resume method.
+
+```csharp
+Emarsys.InApp.Resume();
+```
+
+### 2. Inline InApp
+
+In-App message that takes place in the application's view hierarchy. Multiple inline In-App components are allowed on one screen.
+
+Create the element with component `ems:InlineInAppView`.
+
+```xml
+<ems:InlineInAppView
+  x:Name="inlineInAppView"
+  HorizontalOptions="Fill"
+  HeightRequest="0" />
+```
+
+#### 2.1. Load In-App
+
+In order to load the inline in-app, `LoadInApp` must be called with the corresponding viewId.
+
+```csharp
+inlineInAppView.LoadInApp("view-id");
+```
+
+#### 2.2. Inline In-App Event Handler
+In order to react to an event triggered by inline in-app message, you should set the inline inapp event handler.
+```csharp
+inlineInAppView.SetEventHandler((eventName, payload) =>
+{
+  string payloadString = payload?.ToString() ?? "No payload";
+  Utils.DisplayAlert("InlineInApp Event", $"Event: {eventName}\nData: {payloadString}");
+});
+```
+
+#### 2.3. Inline In-App Completion Listener
+In order to react to an event triggered by inline load completion, you should set the inline inapp completion listener.
+```csharp
+inlineInAppView.SetCompletionListener((error) =>
+{
+  if (error == null)
+  {
+    inlineInAppView.HeightRequest = 125;
+  }
+  else
+  {
+    Utils.LogResult("InlineInApp", error);
+  }
+});
+```
+
+#### 2.4. Inline In-App Close Listener
+In order to react to an event triggered by inline closed, you should set the inline inapp close listener.
+```csharp
+inlineInAppView.SetCloseListener(() =>
+{
+  inlineInAppView.HeightRequest = 0;
+});
 ```
 
