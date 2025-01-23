@@ -329,10 +329,10 @@ In order to show In-App messages after being paused, use the resume method.
 Emarsys.InApp.Resume();
 ```
 
-#### 1.3 isPaused
+#### 1.3 IsPaused
 
 ```csharp
-Emarsys.InApp.isPaused();
+Emarsys.InApp.IsPaused();
 ```
 
 #### 1.4 In-app Event Handler
