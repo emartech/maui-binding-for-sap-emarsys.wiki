@@ -23,14 +23,40 @@
 		- [2.1. Load InApp](#21-load-inapp "Load InApp")
 		- [2.2. Inline In-App Event Handler](#22-inline-inapp-event-hanlder "Inline In-App Event Handler")
 
+## What is the Emarsys SDK
+The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
+
+## The MAUI Binding for SAP Emarsys Customer Engagement
+> __`Note`__
+>
+> The currently supported platforms are iOS and Android.
+
+The MAUI Binding for SAP Emarsys Customer Engagement is the official plug-in to help integrate Emarsys into your MAUI application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/maui-emarsys-binding/tree/main/sample).
+
+On this page we won't go into details about how the underlying Emarsys SDK works and how the supported features can be used. For more detailed information about the different features, please visit the documentation for the [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
+
+As this Binding uses the respective Emarsys iOS and Emarsys Android SDK, their requirements apply ([iOS SDK Requirements](https://github.com/emartech/ios-emarsys-sdk#3-requirements), [Android SDK Requirements](https://github.com/emartech/android-emarsys-sdk#2-requirements)) 
+
+## Requirements
+
+### Android
+* The minimum Android version should be at least API level 24.
+* Requires compileSdkVersion 33 or higher.
+* Emarsys SDK is using AndroidX.
+* Emarsys SDK is using Android Gradle Plugin 8.1.1
+
+### iOS
+* The iOS target should be iOS 11 or higher.
+* In order to be able to send push messages to your app, you need to have certifications from Apple Push Notification service (APNs).
+
 ## Usage
 ```csharp
 using EmarsysBinding;
 ```
 
-## Initialization
+## MAUI
 
-### 1. Init
+### 1. Initialization
 Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
 
 ### iOS
@@ -71,13 +97,18 @@ public override bool FinishedLaunching(UIApplication application, NSDictionary l
 
 #### Firebase
 
-Follow Google's instructions to add the Google Play Services gradle plugin to your project: https://developers.google.com/android/guides/google-services-plugin
-
 In order for push notifications to work, you need to obtain Firebase Cloud Messaging credentials for your app. Follow the instruction for the native SDK here: https://github.com/emartech/android-emarsys-sdk/wiki/Obtaining-Firebase-Cloud-Messaging-credentials, then copy the `google-services.json` file to the project directory of your MAUI project.
+
+Add the `GoogleServicesJson` tag in the app's `.csprojec` file.
+```xml
+<ItemGroup Condition="$(TargetFramework.Contains('android'))">
+  <GoogleServicesJson Include="google-services.json" />
+</ItemGroup>
+```
 
 #### Messaging service
 
-When the push token arrives from Firebase, we need to set it using `Emarsys.Push.SetPushToken()`. The recommended way of using the Android SDK is to enable the SDK to automatically handle `SetPushToken` and `TrackMessageOpen` calls for you, please register the service in your `/Android/AndroidManifest.xml` file.
+When the push token arrives from Firebase, we need to set it using `Emarsys.Push.SetPushToken()`. The recommended way of using the Android SDK is to enable the SDK to handle `SetPushToken automatically` and `TrackMessageOpen` calls for you, please register the service in your `/Android/AndroidManifest.xml` file.
 
 ```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService" android:exported="false">
@@ -128,7 +159,7 @@ var error = await Emarsys.SetContact(contactFieldId, contactFieldValue);
 
 ### 3. Clear Contact
 
-When the user signs out, we should use the `ClearContact` method. The method is going to automatically log in an anonymous user instead of the one leaving.
+Calling this method will end the connection between the currently set contact and Emarsys through the SDK. Calling this method will not remove the contact from Emarsys systems. It will only change the current identified contact to an anonymous one.
 
 > `Note`
 >
@@ -281,9 +312,9 @@ public override void OnCreate()
 ## InApp
 
 ### 1. Overlay In-App
+A full screen In-App dialog, that hovers in front of the application. Only one can be displayed at a time.
 
 #### 1.1. Pause
-
 When a critical activity starts and should not be interrupted by In-App, use pause to pause method.
 
 ```csharp
@@ -298,17 +329,43 @@ In order to show In-App messages after being paused, use the resume method.
 Emarsys.InApp.Resume();
 ```
 
+#### 1.3 isPaused
+
+```csharp
+Emarsys.InApp.isPaused();
+```
+
+#### 1.4 In-app Event Handler
+```csharp
+Emarsys.InApp.SetEventHandler((eventName, payload) => 
+{
+  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
+});
+```
+
 ### 2. Inline InApp
 
 In-App message that takes place in the application's view hierarchy. Multiple inline In-App components are allowed on one screen.
 
-Create the element with component `ems:InlineInAppView`.
+1. To use the `InlineInAppView` control from the Emarsys binding, include the namespace in your XAML file by adding the following line:
+```xml
+xmlns:ems="clr-namespace:EmarsysBinding;assembly=Emarsys.Binding"
+```
 
+2. Add the following XAML code to display the `InlineInAppView` control within your layout:
 ```xml
 <ems:InlineInAppView
   x:Name="inlineInAppView"
   HorizontalOptions="Fill"
   HeightRequest="0" />
+```
+
+3. Use `ConfigureMauiHandlers` to register custom handlers, like associating `InlineInAppView` with `InlineInAppViewHandler` for platform-specific rendering in the project's `MauiProgram.cs` file.
+```csharp
+.ConfigureMauiHandlers(handlers =>
+{
+  handlers.AddHandler(typeof(EmarsysBinding.InlineInAppView), typeof(EmarsysBinding.InlineInAppViewHandler));
+});
 ```
 
 #### 2.1. Load In-App
@@ -352,6 +409,133 @@ inlineInAppView.SetCloseListener(() =>
 {
   inlineInAppView.HeightRequest = 0;
 });
+```
+
+## Inbox
+
+User centric inbox solution. Emarsys SDK provides an `EMSMessage` named model class to make Inbox information easily accessible.
+```csharp
+public class EMSMessage
+{
+  public string Id { get; set; }
+  public string CampaignId { get; set; }
+  public string? CollapseId { get; set; }
+  public string Title { get; set; }
+  public string Body { get; set; }
+  public string? ImageUrl { get; set; }
+  public int ReceivedAt { get; set; }
+  public int? UpdatedAt { get; set; }
+  public int? ExpiresAt { get; set; }
+  public List<string>? Tags { get; set; }
+  public Dictionary<string, object>? Properties { get; set; }
+  public List<EMSActionModel>? Actions { get; set; }
+}
+```
+
+The following action types are supported:
+* App event action
+```csharp
+public class EMSAppEventActionModel
+{
+  public string Id { get; set; }
+  public string Title { get; set; }
+  public string Type { get; set; }
+  public string Name { get; set; }
+  public Dictionary<string, object>? Payload { get; set; }
+}
+```
+* Custom event action
+```csharp
+public class EMSCustomEventActionModel
+{
+  public string Id { get; set; }
+  public string Title { get; set; }
+  public string Type { get; set; }
+  public string Name { get; set; }
+  public Dictionary<string, object>? Payload { get; set; }
+}
+```
+* Open External URL event action
+```csharp
+public class EMSOpenExternalUrlActionModel
+{
+  public string Id { get; set; }
+  public string Title { get; set; }
+  public string Type { get; set; }
+  public string Url { get; set; }
+}
+```
+
+#### 1 FetchMessages
+In order to receive the messageInbox content, you can use the FetchMessages method.
+
+```csharp
+var results = await Emarsys.Inbox.FetchMessages();
+if (results.Error != null)
+{
+  Utils.LogResult("FetchMessages", results.Error);
+}
+else
+{
+  Utils.LogResult("FetchMessages", null, $"{messages.Count} messages found");
+}
+```
+### 5.2 AddTag
+To label a message with a tag, you can use `AddTag` method. (for example: "READ", "SEEN" etc)
+
+```csharp
+var tag = "seen";
+var messageId = message.Id;
+var error = await Emarsys.Inbox.AddTag(tag, messageId);
+```
+#### 5.3 RemoveTag
+To remove a label from a message, you can use `RemoveTag` method.
+
+```csharp
+var tag = "seen";
+var messageId = message.Id;
+var error = await Emarsys.Inbox.RemoveTag(tag, messageId);
+```
+
+### 6. Geofence
+> __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
+
+Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a `customEvent` which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+> __Note__
+>
+> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solutions used by the application.
+
+For more instructions on how to turn on `Geofencing` for different platforms please turn to our native [Android](https://github.com/emartech/android-emarsys-sdk/wiki#requirements) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki#requirements) documentation.
+
+#### 6.1 enable
+The `Enable` method is responsible for the activation of this feature
+```csharp
+var error = await Emarsys.Geofence.Enable();
+```
+#### 6.2 disable
+The `Disable` method is responsible for disabling this feature
+```csharp
+Emarsys.Geofence.Disable();
+```
+#### 6.3 isEnabled
+The `IsEnabled` method returns if the geofencing is currently enabled or not
+```csharp
+Emarsys.Geofence.IsEnabled();
+```
+#### 6.4 geofenceEventStream
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
+```csharp
+Emarsys.Geofence.SetEventHandler((eventName, payload) => 
+{
+  string payloadString = payload?.Description ?? "No payload";
+  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+});
+```
+
+#### 6.5 SetInitialEnterTriggerEnabled
+When `SetInitialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
+```csharp
+Emarsys.Geofence.SetInitialEnterTriggerEnabled(true);
 ```
 
 ## Predict
