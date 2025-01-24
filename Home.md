@@ -10,16 +10,18 @@
   - [1.2 Set Contact](#12-setcontact)
   - [1.3 Clear Contact](#13-clearcontact)
   - [1.4 Track Custom Event](#14-trackcustomevent)
-  - [1.5 Event Handler](#15-event-handler)
+  - [1.5 EventHandler](#15-eventhandler)
 - [2. Push Notifications](#2-push-notifications)
   - [2.1 Set Push Token](#21-setpushtoken)
   - [2.2 Clear Push Token](#22-clearpushtoken)
   - [2.3 Get Push Token](#23-getpushtoken)
   - [2.4 Rich Push Notifications](#24-rich-push-notifications)
-  - [2.5 Silent Push](#25-silent-push)
+  - [2.5 EventHandler](#25-event-handler)
+  - [2.6 SilentPushEventHandler](#26-silentpusheventhandler)
 - [3. In-App](#3-in-app)
   - [3.1 Overlay In-App](#31-overlay-in-app)
   - [3.2 Inline In-App](#32-inline-in-app)
+  - [3.3 OnEventActionEventHandler](#32-oneventactioneventhandler)
 - [4. Inbox](#4-inbox)
 - [5. Geofence](#5-geofence)
 - [6. Config](#6-config)
@@ -60,7 +62,6 @@ To be able to use the SDK in your project import the Emarsys binding like in the
 ```cshap
 using EmarsysBinding;
 ```
-
 ### iOS
 The SDK initialisation should be done in `FinishedLaunching` in `AppDelegate.cs`.
 ```csharp
@@ -185,40 +186,6 @@ Dictionary<string, string> eventAttributes = new Dictionary<string, string>
 var error = await Emarsys.TrackCustomEvent(eventName, eventAttributes);
 ```
 
-### 1.5 Event Handler
-
-### iOS
-In order to react to an event triggered by push notification message, you should set the Emarsys handler in the `FinishedLaunching` method of the `AppDelegate.cs`.
-
-```csharp
-public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
-{
-  // ...
-  Emarsys.Push.SetEventHandler((eventName, payload) => 
-  {
-    string payloadString = payload?.Description ?? "No payload";
-    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
-  });
-  // ...
-  return base.FinishedLaunching(application, launchOptions);
-}
-```
-
-### Android
-In order to react to an event triggered by push notification or in-app message, you should set the Emarsys Emarsys handlers in the `OnCreate` method of the `MainApplication.cs`.
-```csharp
-public override void OnCreate()
-{
-  // ...
-  Emarsys.Push.SetEventHandler((context, eventName, payload) => 
-  {
-    string payloadString = payload?.ToString() ?? "No payload";
-    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
-  });
-  // ...
-}
-```
-
 ## 2. Push Notifications
 
 ### 2.1 SetPushToken
@@ -289,7 +256,41 @@ public override void TimeWillExpire()
 ```
 **NOTE: The constructor should not contain any initialization logic.**
 
-### 2.5 Silent Push
+### 2.5 EventHandler
+
+### iOS
+In order to react to an event triggered by push notification message, you should set the Emarsys handler in the `FinishedLaunching` method of the `AppDelegate.cs`.
+
+```csharp
+public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
+{
+  // ...
+  Emarsys.Push.SetEventHandler((eventName, payload) => 
+  {
+    string payloadString = payload?.Description ?? "No payload";
+    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+  });
+  // ...
+  return base.FinishedLaunching(application, launchOptions);
+}
+```
+
+### Android
+In order to react to an event triggered by push notification or in-app message, you should set the Emarsys Emarsys handlers in the `OnCreate` method of the `MainApplication.cs`.
+```csharp
+public override void OnCreate()
+{
+  // ...
+  Emarsys.Push.SetEventHandler((context, eventName, payload) => 
+  {
+    string payloadString = payload?.ToString() ?? "No payload";
+    Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+  });
+  // ...
+}
+```
+
+### 2.6 SilentPushEventHandler
 
 To be able to handle silent push, call set the event handle on the `FinishedLaunching` method in the `AppDelegate.cs`.
 
@@ -417,7 +418,7 @@ inlineInAppView.SetCloseListener(() =>
 });
 ```
 
-### 3.3 On Event Action Event Handler
+### 3.3 OnEventActionEventHandler
 In order to react to an event triggered by in-app on event actions, you should set the Emarsys handler.
 ## iOS
 ```csharp
