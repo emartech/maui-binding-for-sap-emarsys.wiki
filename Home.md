@@ -7,19 +7,19 @@
   - [iOS](#ios)
 - [1. First Steps](#1-first-steps)
   - [1.1 Init](#11-init)
-  - [1.2 Set Contact](#12-set-contact)
-  - [1.3 Clear Contact](#13-clear-contact)
-  - [1.4 Track Custom Event](#14-track-custom-event)
+  - [1.2 Set Contact](#12-setcontact)
+  - [1.3 Clear Contact](#13-clearcontact)
+  - [1.4 Track Custom Event](#14-trackcustomevent)
   - [1.5 Event Handler](#15-event-handler)
 - [2. Push Notifications](#2-push-notifications)
-  - [2.1 Set Push Token](#21-set-push-token)
-  - [2.2 Clear Push Token](#22-clear-push-token)
-  - [2.3 Get Push Token](#23-get-push-token)
+  - [2.1 Set Push Token](#21-setpushtoken)
+  - [2.2 Clear Push Token](#22-clearpushtoken)
+  - [2.3 Get Push Token](#23-getpushtoken)
   - [2.4 Rich Push Notifications](#24-rich-push-notifications)
   - [2.5 Silent Push](#25-silent-push)
-- [3. In-App Messaging](#3-in-app-messaging)
-  - [3.1 Overlay In-App Messaging](#31-overlay-in-app-messaging)
-  - [3.2 Inline In-App Messaging](#32-inline-in-app-messaging)
+- [3. In-App](#3-in-app)
+  - [3.1 Overlay In-App](#31-overlay-in-app)
+  - [3.2 Inline In-App](#32-inline-in-app)
 - [4. Inbox](#4-inbox)
 - [5. Geofence](#5-geofence)
 - [6. Config](#6-config)
@@ -219,7 +219,7 @@ public override void OnCreate()
 }
 ```
 
-## 2. Push
+## 2. Push Notifications
 
 ### 2.1 SetPushToken
 
@@ -316,7 +316,7 @@ public override void OnCreate()
 }
 ```
 
-## 3. InApp
+## 3. In-App
 
 ### 3.1 Overlay In-App
 A full screen In-App dialog, that hovers in front of the application. Only one can be displayed at a time.
@@ -350,7 +350,7 @@ Emarsys.InApp.SetEventHandler((eventName, payload) =>
 });
 ```
 
-### 3.2 Inline InApp
+### 3.2 Inline In-App
 
 In-App message that takes place in the application's view hierarchy. Multiple inline In-App components are allowed on one screen.
 
