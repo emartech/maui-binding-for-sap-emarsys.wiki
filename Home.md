@@ -344,10 +344,22 @@ Emarsys.InApp.IsPaused();
 ```
 
 #### 3.1.4 In-app Event Handler
+
+### iOS
 ```csharp
-Emarsys.InApp.SetEventHandler((eventName, payload) => 
+Emarsys.Push.SetEventHandler((eventName, payload) => 
 {
-  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
+  string payloadString = payload?.Description ?? "No payload";
+  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+});
+```
+
+### Android
+```csharp
+Emarsys.Push.SetEventHandler((context, eventName, payload) => 
+{
+  string payloadString = payload?.ToString() ?? "No payload";
+  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
 });
 ```
 
