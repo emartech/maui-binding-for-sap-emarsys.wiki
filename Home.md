@@ -1,5 +1,7 @@
-#### Contents
+## Contents
 
+- [What is the Emarsys SDK](#what-is-the-emarsys-sdk)
+- [Emarsys MAUI Binding](#emarsys-maui-binding)
 - [Usage](#usage "Usage")
 - [Initialization](#initialization "Initialization")
 	- [1. Init](#1-init "Init")
@@ -26,7 +28,7 @@
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
 
-## The MAUI Binding for SAP Emarsys Customer Engagement
+## Emarsys MAUI Binding
 > __`Note`__
 >
 > The currently supported platforms are iOS and Android.
@@ -302,7 +304,7 @@ To be able to handle silent push, call set the event handle on the `OnCreate` me
 ```csharp
 public override void OnCreate()
 {
-  Emarsys.Push.SetSilentMessageEventHandler((eventName, payload) => 
+  Emarsys.Push.SetSilentMessageEventHandler((context, eventName, payload) => 
   {
     Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payload?.Description ?? "No payload"}");
   });
