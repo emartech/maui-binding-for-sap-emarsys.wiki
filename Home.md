@@ -497,7 +497,7 @@ var messageId = message.Id;
 var error = await Emarsys.Inbox.RemoveTag(tag, messageId);
 ```
 
-### Geofence
+## Geofence
 > __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a `customEvent` which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
