@@ -21,7 +21,7 @@
 - [3. In-App](#3-in-app)
   - [3.1 Overlay In-App](#31-overlay-in-app)
   - [3.2 Inline In-App](#32-inline-in-app)
-  - [3.3 OnEventActionEventHandler](#32-oneventactioneventhandler)
+  - [3.3 OnEventActionEventHandler](#33-oneventactioneventhandler)
 - [4. Inbox](#4-inbox)
 - [5. Geofence](#5-geofence)
 - [6. Config](#6-config)
