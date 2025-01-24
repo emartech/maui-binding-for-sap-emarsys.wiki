@@ -466,7 +466,7 @@ public class EMSOpenExternalUrlActionModel
 }
 ```
 
-#### 1 FetchMessages
+#### 1. FetchMessages
 In order to receive the messageInbox content, you can use the FetchMessages method.
 
 ```csharp
@@ -480,7 +480,7 @@ else
   Utils.LogResult("FetchMessages", null, $"{messages.Count} messages found");
 }
 ```
-#### 2 AddTag
+#### 2. AddTag
 To label a message with a tag, you can use `AddTag` method. (for example: "READ", "SEEN" etc)
 
 ```csharp
@@ -488,7 +488,7 @@ var tag = "seen";
 var messageId = message.Id;
 var error = await Emarsys.Inbox.AddTag(tag, messageId);
 ```
-#### 3 RemoveTag
+#### 3. RemoveTag
 To remove a label from a message, you can use `RemoveTag` method.
 
 ```csharp
@@ -507,22 +507,22 @@ Geofence makes it available to trigger certain actions based on the user's locat
 
 For more instructions on how to turn on `Geofencing` for different platforms please turn to our native [Android](https://github.com/emartech/android-emarsys-sdk/wiki#requirements) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki#requirements) documentation.
 
-#### 1 Enable
+#### 1. Enable
 The `Enable` method is responsible for the activation of this feature
 ```csharp
 var error = await Emarsys.Geofence.Enable();
 ```
-#### 2 Disable
+#### 2. Disable
 The `Disable` method is responsible for disabling this feature
 ```csharp
 Emarsys.Geofence.Disable();
 ```
-#### 3 IsEnabled
+#### 3. IsEnabled
 The `IsEnabled` method returns if the geofencing is currently enabled or not
 ```csharp
 Emarsys.Geofence.IsEnabled();
 ```
-#### 4 GeofenceEventStream
+#### 4. GeofenceEventStream
 Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
 ```csharp
 Emarsys.Geofence.SetEventHandler((eventName, payload) => 
@@ -532,7 +532,7 @@ Emarsys.Geofence.SetEventHandler((eventName, payload) =>
 });
 ```
 
-#### 5 SetInitialEnterTriggerEnabled
+#### 5. SetInitialEnterTriggerEnabled
 When `SetInitialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 ```csharp
 Emarsys.Geofence.SetInitialEnterTriggerEnabled(true);
@@ -541,7 +541,7 @@ Emarsys.Geofence.SetInitialEnterTriggerEnabled(true);
 ## Config
 Config can be used to access information about the values set in the Emarsys SDK.
 
-### 1 ChangeApplicationCode
+### 1. ChangeApplicationCode
 The binding provides a way to change the `applicationCode` set in the setup. For this, use the `ChangeApplicationCode` method defined in the `Emarsys.Config`
 
 ```csharp
@@ -555,42 +555,42 @@ Emarsys.Config.ChangeApplicationCode(<newAppCode : String>);
 
 Use cases of `applicationCode` change can be found on the [native SDK wiki pages](https://github.com/emartech/android-emarsys-sdk/wiki/Config#use-cases-of-applicationcode-change).
 
-### 2 ChangeApplicationCode
+### 2. ChangeApplicationCode
 The binding provides a way to change the `merchantId` set in the setup. For this, use the `ChangeMerchantId` method defined in the `Emarsys.Config`
 
 ```csharp
 Emarsys.Config.ChangeMerchantId(<newMerchantId : String>);
 ```
 
-### 3 GetApplicationCode
+### 3. GetApplicationCode
 Provides what is the actual `applicationCode` set in the SDK.
 ```csharp
 Emarsys.Config.GetApplicationCode();
 ```
 
-### 4 GetMerchantId
+### 4. GetMerchantId
 Provides the actual `merchantId` set in the SDK.
 ```csharp
 Emarsys.Config.GetMerchantId();
 ```
 
-### 5 GetContactFieldId
+### 5. GetContactFieldId
 Provides the actual `contactFieldId` set in the SDK.
 ```csharp
 Emarsys.Config.GetContactFieldId();
 ```
-### 6 GetClientId
+### 6. GetClientId
 Provides the actual `clientId` set in the SDK.
 ```csharp
 Emarsys.config.hardwareId();
 ```
-### 7 GetLanguageCode
+### 7. GetLanguageCode
 Provides what is the actual `languageCode` set in the SDK.
 ```csharp
 Emarsys.Config.GetLanguageCode();
 ```
 
-### 8 GetSdkVersion
+###. 8 GetSdkVersion
 > __`Note`__
 > 
 > This is not the MAUI binding version.
@@ -600,7 +600,7 @@ Provides what is the actual native `sdkVersion` set in the SDK.
 Emarsys.Config.GetSdkVersion();
 ```
 
-### 9 GetMauiBindingVersion
+### 9. GetMauiBindingVersion
 > __`Note`__
 > 
 > This isn't the native Emarsys SDK version.
