@@ -2,28 +2,28 @@
 
 - [What is the Emarsys SDK](#what-is-the-emarsys-sdk)
 - [Emarsys MAUI Binding](#emarsys-maui-binding)
-- [Usage](#usage "Usage")
-- [1. First steps](#1-first-steps)
-	- [1. Init](#1-init "Init")
-	- [2. Set Contact](#2-set-contact "Set Contact")
-	- [3. Clear Contact](#3-clear-contact "Clear Contact")
-	- [4. Track Custom Event](#4-track-custom-event "Track Custom Event")
-	- [5. Event Handler](#5-event-handler "Event Handler")
-
-- [Push](#push "Push")
-	- [1. Set Push Token](#1-set-push-token "Set Push Token")
-	- [2. Clear Push Token](#2-clear-push-token "Clear Push Token")
-	- [3. Get Push Token](#3-get-push-token "Get Push Token")
-	- [4. Rich Push Notifications](#4-rich-push-notifications "Rich Push Notifications")
-	- [5. Silent Push](#5-silent-push "Silent Push")
-
-- [InApp](#inapp "InApp")
-	- [1. Overlay InApp](#1-overlay-inapp "Overlay InApp")
-		- [1.1. Pause](#11-pause "Pause")
-		- [1.2. Resume](#12-resume "Resume")
-	- [2. Inline InApp](#2-inline-inapp "Inline InApp")
-		- [2.1. Load InApp](#21-load-inapp "Load InApp")
-		- [2.2. Inline In-App Event Handler](#22-inline-inapp-event-hanlder "Inline In-App Event Handler")
+- [Requirements](#requirements)
+  - [Android](#android)
+  - [iOS](#ios)
+- [1. First Steps](#1-first-steps)
+  - [1.1 Init](#11-init)
+  - [1.2 Set Contact](#12-set-contact)
+  - [1.3 Clear Contact](#13-clear-contact)
+  - [1.4 Track Custom Event](#14-track-custom-event)
+  - [1.5 Event Handler](#15-event-handler)
+- [2. Push Notifications](#2-push-notifications)
+  - [2.1 Set Push Token](#21-set-push-token)
+  - [2.2 Clear Push Token](#22-clear-push-token)
+  - [2.3 Get Push Token](#23-get-push-token)
+  - [2.4 Rich Push Notifications](#24-rich-push-notifications)
+  - [2.5 Silent Push](#25-silent-push)
+- [3. In-App Messaging](#3-in-app-messaging)
+  - [3.1 Overlay In-App Messaging](#31-overlay-in-app-messaging)
+  - [3.2 Inline In-App Messaging](#32-inline-in-app-messaging)
+- [4. Inbox](#4-inbox)
+- [5. Geofence](#5-geofence)
+- [6. Config](#6-config)
+- [7. Predict](#7-predict)
 
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
@@ -53,14 +53,13 @@ As this Binding uses the respective Emarsys iOS and Emarsys Android SDK, their r
 
 ## 1. First steps
 
-### 1.1 Usage
-Import the Emarsys binding.
-```csharp
+### 1.1 Init
+Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
+
+To be able to use the SDK in your project import the Emarsys binding like in the following example
+```cshap
 using EmarsysBinding;
 ```
-
-### 1.2 Initialization
-Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
 
 ### iOS
 The SDK initialisation should be done in `FinishedLaunching` in `AppDelegate.cs`.
@@ -148,7 +147,7 @@ public override void OnCreate()
 }
 ```
 
-### 1.3 Set Contact
+### 1.2 SetContact
 
 **The contact field ID should not be set to `3` (email). In order to prevent your customers' personal data (PII) from being stored in our cloud infrastructure, we require the use of unique, non-guessable and immutable contact identifiers. Customer IDs are considered secure. Salted email hash is no longer supported for new Mobile Engage implementations. To make sure the behavioural tracking is cross-devices (i.e. mobile and web), the Web Extend contact ID should also use Customer ID and match that used on mobile.**
 
@@ -160,7 +159,7 @@ string contactFieldValue = "123ABC";
 var error = await Emarsys.SetContact(contactFieldId, contactFieldValue);
 ```
 
-### 1.4 Clear Contact
+### 1.3 ClearContact
 
 Calling this method will end the connection between the currently set contact and Emarsys through the SDK. Calling this method will not remove the contact from Emarsys systems. It will only change the current identified contact to an anonymous one.
 
@@ -172,7 +171,7 @@ Calling this method will end the connection between the currently set contact an
 var error = await Emarsys.ClearContact();
 ```
 
-### 1.5 Track Custom Event
+### 1.4 TrackCustomEvent
 
 If you want to track custom events, the `TrackCustomEvent` method should be used, where the `eventName` parameter is required, but the `eventAttributes` is optional.
 
@@ -186,10 +185,10 @@ Dictionary<string, string> eventAttributes = new Dictionary<string, string>
 var error = await Emarsys.TrackCustomEvent(eventName, eventAttributes);
 ```
 
-### 1.6 Event Handler
+### 1.5 Event Handler
 
 ### iOS
-In order to react to an event triggered by push notification or in-app message, you should set the Emarsys Emarsys handlers in the `FinishedLaunching` method of the `AppDelegate.cs`.
+In order to react to an event triggered by push notification message, you should set the Emarsys handler in the `FinishedLaunching` method of the `AppDelegate.cs`.
 
 ```csharp
 public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
@@ -222,7 +221,7 @@ public override void OnCreate()
 
 ## 2. Push
 
-### 2.1 Set Push Token
+### 2.1 SetPushToken
 
 ### Android
 The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However, if you have your custom implementation of `MessagingService`, please use the `SetPushToken()` method, to set the push token.
@@ -241,7 +240,7 @@ public async void RegisteredForRemoteNotifications(UIApplication application, NS
 }
 ```
 
-### 2.2 Clear Push Token
+### 2.2 ClearPushToken
 
 If you want to remove pushToken for the Contact, please use the `ClearPushToken()` method.
 
@@ -249,11 +248,11 @@ If you want to remove pushToken for the Contact, please use the `ClearPushToken(
 var error = await Emarsys.Push.ClearPushToken();
 ```
 
-### 2.3 Get Push Token
+### 2.3 GetPushToken
 
 If you want to get the push token for the contact, please use the `GetPushToken()` method.
 
-```javascript
+```csharp
 var error = await Emarsys.Push.GetPushToken();
 ```
 
@@ -415,6 +414,25 @@ In order to react to an event triggered by inline closed, you should set the inl
 inlineInAppView.SetCloseListener(() =>
 {
   inlineInAppView.HeightRequest = 0;
+});
+```
+
+### 3.3 On Event Action Event Handler
+In order to react to an event triggered by in-app on event actions, you should set the Emarsys handler.
+## iOS
+```csharp
+Emarsys.InApp.SetOnEventActionEventHandler((eventName, payload) =>
+{
+  string payloadString = payload?.ToString() ?? "No payload";
+  Utils.DisplayAlert("InlineInApp Event", $"Event: {eventName}\nData: {payloadString}");
+});
+```
+## Android
+```csharp
+Emarsys.InApp.SetOnEventActionEventHandler((context, eventName, payload) =>
+{
+  string payloadString = payload?.ToString() ?? "No payload";
+  Utils.DisplayAlert("InlineInApp Event", $"Event: {eventName}\nData: {payloadString}");
 });
 ```
 
@@ -625,7 +643,7 @@ We won't go into the details to introduce how Predict works, and what its capabi
 
 To use the Predict functionality you have to setup your `merchantId` during the initialization of the SDK. In order to track Predict events, you can use the methods available on our Predict interface.
 
-### 7.2 Track Cart
+### 7.2 TrackCart
 
 When you want to track the cart items in the basket, you can call the `TrackCart` method with a list of `CartItems`. `CartItem` is an interface that can be used in your application for your own `CartItems` and then simply use the same items with the SDK.
 
@@ -638,7 +656,7 @@ List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
 Emarsys.Predict.TrackCart(items);
 ```
 
-### 7.3 Track Purchase
+### 7.3 TrackPurchase
 To report a purchase event, you should call `TrackPurchase` with the items purchased and with an `orderId`.
 
 ```csharp
@@ -651,7 +669,7 @@ List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
 Emarsys.Predict.TrackPurchase(orderId, items);
 ```
 
-### 7.4 Track Item View
+### 7.4 TrackItemView
 If an item was viewed, use the `TrackItemView` method with an `itemId` as required parameter.
 
 ```csharp
@@ -659,7 +677,7 @@ string itemId = "item1";
 Emarsys.Predict.TrackItemView(itemId);
 ```
 
-### 7.5 Track Category View
+### 7.5 TrackCategoryView
 When the user navigates between the categories, you should call `TrackCategoryView` in every navigation. Be aware to send `categoryPath` in the required format. Please visit Predict's documentation for more information.
 
 ```csharp
@@ -667,7 +685,7 @@ string categoryPath = "Bikes > Road Bikes";
 Emarsys.Predict.TrackCategoryView(categoryPath);
 ```
 
-### 7.6 Track Search Term
+### 7.6 TrackSearchTerm
 To report search terms entered by the contact, use `TrackSearchTerm` method.
 
 ```csharp
@@ -675,7 +693,7 @@ string searchTerm = "search";
 Emarsys.Predict.TrackSearchTerm(searchTerm);
 ```
 
-### 7.7 Track Tag
+### 7.7 TrackTag
 To track custom tags, use the `TrackTag` method, where, the `eventName` parameter is required, but the `tagAttributes` is optional.
 
 ```javascript
@@ -740,7 +758,7 @@ You can personalize the recommendation further by setting the `availabilityZones
 
 For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
 
-##### 7.8.6 usage
+##### 7.8.6 Usage
 The SDK is going to retrieve recommended `products` as result of the `recommendProducts` method
 
 ```csharp
@@ -751,7 +769,7 @@ string availabilityZone = "en";
 var result = await Emarsys.Predict.RecommendProducts(logic, filters, limit, availabilityZone);
 ```
 
-#### 7.9 trackRecommendationClick
+#### 7.9 TrackRecommendationClick
 The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
 
 ```csharp
