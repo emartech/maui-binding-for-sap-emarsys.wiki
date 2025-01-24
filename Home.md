@@ -7,25 +7,60 @@
   - [iOS](#ios)
 - [1. First Steps](#1-first-steps)
   - [1.1 Init](#11-init)
-  - [1.2 Set Contact](#12-setcontact)
-  - [1.3 Clear Contact](#13-clearcontact)
-  - [1.4 Track Custom Event](#14-trackcustomevent)
+  - [1.2 SetContact](#12-setcontact)
+  - [1.3 ClearContact](#13-clearcontact)
+  - [1.4 TrackCustom Event](#14-trackcustomevent)
   - [1.5 EventHandler](#15-eventhandler)
 - [2. Push Notifications](#2-push-notifications)
-  - [2.1 Set Push Token](#21-setpushtoken)
-  - [2.2 Clear Push Token](#22-clearpushtoken)
-  - [2.3 Get Push Token](#23-getpushtoken)
+  - [2.1 SetPushToken](#21-setpushtoken)
+  - [2.2 ClearPushToken](#22-clearpushtoken)
+  - [2.3 GetPushToken](#23-getpushtoken)
   - [2.4 Rich Push Notifications](#24-rich-push-notifications)
   - [2.5 EventHandler](#25-event-handler)
   - [2.6 SilentPushEventHandler](#26-silentpusheventhandler)
 - [3. In-App](#3-in-app)
   - [3.1 Overlay In-App](#31-overlay-in-app)
+    - [3.1.1 Pause](#311-pause)
+    - [3.1.2 Resume](#312-resume)
+    - [3.1.3 IsPaused](#313-ispaused)
+    - [3.1.4 Event Handler](#314-event-handler)
   - [3.2 Inline In-App](#32-inline-in-app)
+    - [3.2.1 Load In-App](#321-load-in-app)
+    - [3.2.2 Event Handler](#322-event-handler)
+    - [3.2.3 Completion Listener](#323-completion-listener)
+    - [3.2.4 Close Listener](#324-close-listener)
   - [3.3 OnEventActionEventHandler](#33-oneventactioneventhandler)
 - [4. Inbox](#4-inbox)
+  - [4.1 FetchMessages](#41-fetchmessages)
+  - [4.2 AddTag](#42-addtag)
+  - [4.3 RemoveTag](#43-removetag)
 - [5. Geofence](#5-geofence)
+  - [5.1 Enable](#51-enable)
+  - [5.2 Disable](#52-disable)
+  - [5.3 IsEnabled](#53-isenabled)
+  - [5.4 EventHandler](#54-eventhandler)
+  - [5.5 SetInitialEnterTriggerEnabled](#55-setinitialentertriggerenabled)
 - [6. Config](#6-config)
+  - [6.1 ChangeApplicationCode](#61-ChangeApplicationCode)
+  - [6.2 ChangeMerchantId](#62-ChangeMerchantId)
+  - [6.3 GetApplicationCode](#63-GetApplicationCode)
+  - [6.4 GetMerchantId](#64-GetMerchantId)
+  - [6.5 GetContactFieldId](#65-GetContactFieldId)
+  - [6.6 GetClientId](#66-GetClientId)
+  - [6.7 GetLanguageCode](#67-GetLanguageCode)
+  - [6.8 GetSdkVersion](#68-GetSdkVersion)
+  - [6.9 GetMauiBindingVersion](#69-GetMauiBindingVersion)
 - [7. Predict](#7-predict)
+  - [7.1 Initialization](#71-Initialization)
+  - [7.2 TrackCart](#72-TrackCart)
+  - [7.3 TrackPurchase](#73-TrackPurchase)
+  - [7.4 TrackItemView](#74-TrackItemView)
+  - [7.5 TrackCategoryView](#75-TrackCategoryView)
+  - [7.6 TrackSearchTerm](#76-TrackSearchTerm)
+  - [7.7 TrackTag](#77-TrackTag)
+  - [7.8 RecommendProducts](#78-RecommendProducts)
+  - [7.9 TrackRecommendationClick](#79-TrackRecommendationClick)
+
 
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
@@ -343,11 +378,11 @@ Emarsys.InApp.Resume();
 Emarsys.InApp.IsPaused();
 ```
 
-#### 3.1.4 In-app Event Handler
+#### 3.1.4 Event Handler
 
 ### iOS
 ```csharp
-Emarsys.Push.SetEventHandler((eventName, payload) => 
+Emarsys.InApp.SetEventHandler((eventName, payload) => 
 {
   string payloadString = payload?.Description ?? "No payload";
   Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
@@ -356,7 +391,7 @@ Emarsys.Push.SetEventHandler((eventName, payload) =>
 
 ### Android
 ```csharp
-Emarsys.Push.SetEventHandler((context, eventName, payload) => 
+Emarsys.InApp.SetEventHandler((context, eventName, payload) => 
 {
   string payloadString = payload?.ToString() ?? "No payload";
   Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
@@ -395,7 +430,7 @@ In order to load the inline in-app, `LoadInApp` must be called with the correspo
 inlineInAppView.LoadInApp("view-id");
 ```
 
-#### 3.2.2 Inline In-App Event Handler
+#### 3.2.2 Event Handler
 In order to react to an event triggered by inline in-app message, you should set the inline inapp event handler.
 ```csharp
 inlineInAppView.SetEventHandler((eventName, payload) =>
@@ -405,7 +440,7 @@ inlineInAppView.SetEventHandler((eventName, payload) =>
 });
 ```
 
-#### 3.2.3 Inline In-App Completion Listener
+#### 3.2.3 Completion Listener
 In order to react to an event triggered by inline load completion, you should set the inline inapp completion listener.
 ```csharp
 inlineInAppView.SetCompletionListener((error) =>
@@ -421,7 +456,7 @@ inlineInAppView.SetCompletionListener((error) =>
 });
 ```
 
-#### 3.2.4 Inline In-App Close Listener
+#### 3.2.4 Close Listener
 In order to react to an event triggered by inline closed, you should set the inline inapp close listener.
 ```csharp
 inlineInAppView.SetCloseListener(() =>
@@ -560,12 +595,22 @@ The `IsEnabled` method returns if the geofencing is currently enabled or not
 ```csharp
 Emarsys.Geofence.IsEnabled();
 ```
-#### 5.4 GeofenceEventStream
-Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
+#### 5.4 EventHandler
+In order to react to an event triggered by geofence events, you should set the Emarsys handler.
+### iOS
 ```csharp
 Emarsys.Geofence.SetEventHandler((eventName, payload) => 
 {
   string payloadString = payload?.Description ?? "No payload";
+  Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
+});
+```
+
+### Android
+```csharp
+Emarsys.Geofence.SetEventHandler((context, eventName, payload) => 
+{
+  string payloadString = payload?.ToString() ?? "No payload";
   Utils.DisplayAlert("Handle event", $"Event: {eventName}\nPayload: {payloadString}");
 });
 ```
@@ -593,7 +638,7 @@ Emarsys.Config.ChangeApplicationCode(<newAppCode : String>);
 
 Use cases of `applicationCode` change can be found on the [native SDK wiki pages](https://github.com/emartech/android-emarsys-sdk/wiki/Config#use-cases-of-applicationcode-change).
 
-### 6.2 ChangeApplicationCode
+### 6.2 ChangeMerchantId
 The binding provides a way to change the `merchantId` set in the setup. For this, use the `ChangeMerchantId` method defined in the `Emarsys.Config`
 
 ```csharp
