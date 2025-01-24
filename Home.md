@@ -582,7 +582,7 @@ Emarsys.Config.GetContactFieldId();
 ### 6. GetClientId
 Provides the actual `clientId` set in the SDK.
 ```csharp
-Emarsys.config.hardwareId();
+Emarsys.Config.hardwareId();
 ```
 ### 7. GetLanguageCode
 Provides what is the actual `languageCode` set in the SDK.
@@ -607,7 +607,7 @@ Emarsys.Config.GetSdkVersion();
 
 Provides the actual `mauiBindingVersion`.
 ```csharp
-Emarsys.config.GetMauiBindingVersion();
+Emarsys.Config.GetMauiBindingVersion();
 ```
 
 ## Predict
