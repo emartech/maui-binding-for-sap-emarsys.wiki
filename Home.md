@@ -631,13 +631,6 @@ List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
 Emarsys.Predict.TrackCart(items);
 ```
 
-When you want to track empty basket.
-
-```csharp
-List<EMSPredictCartItem> emptyCartItems = new List<EMSPredictCartItem>();
-Emarsys.Predict.TrackCart(emptyCartItems);
-```
-
 ### 3. Track Purchase
 
 To report a purchase event, you should call `TrackPurchase` with the items purchased and with an `orderId`.
@@ -652,16 +645,7 @@ List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
 Emarsys.Predict.TrackPurchase(orderId, items);
 ```
 
-To report a purchase event with empty basket.
-
-```csharp
-string orderId = "order1";
-List<EMSPredictCartItem> emptyCartItems = new List<EMSPredictCartItem>();
-Emarsys.Predict.TrackPurchase(orderId, emptyCartItems);
-```
-
 ### 4. Track Item View
-
 If an item was viewed, use the `TrackItemView` method with an `itemId` as required parameter.
 
 ```csharp
@@ -670,7 +654,6 @@ Emarsys.Predict.TrackItemView(itemId);
 ```
 
 ### 5. Track Category View
-
 When the user navigates between the categories, you should call `TrackCategoryView` in every navigation. Be aware to send `categoryPath` in the required format. Please visit Predict's documentation for more information.
 
 ```csharp
@@ -700,3 +683,80 @@ Dictionary<string, string> attributes = new Dictionary<string, string>
 };
 Emarsys.Predict.TrackTag(tag, attributes);
 ```
+
+8. RecommendProducts
+
+##### 8.1 logic
+This is a required parameter of the `RecommendProducts` method.
+
+The currently supported logics are:
+ 
+* `SEARCH` - based on `searchTerm`
+* `CART` - based on `cartItems`
+* `RELATED` - based on `itemViewId`
+* `CATEGORY` - based on `categoryPath`
+* `ALSO_BOUGHT` - based on `itemViewId`
+* `POPULAR` - based on `categoryPath`
+* `PERSONAL` - based on current browsing and activity
+* `HOME` - based on most recent browsing behaviour
+
+> __`Note`__
+>  
+> For more information on the recommender logics, please visit [the official documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation").
+
+You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
+
+#### 8.2 variants
+Variants are used by the `HOME` and `PERSONAL` logic types. By adding a list of Strings used as suffixes to logic names, recommendations are grouped by the variants provided.
+
+##### 8.3 filters
+This is an optional parameter of the `RecommendProducts` method.
+
+You can filter product recommendations with the SDK by building `RecommendationFilters`. 
+There are two types of filters: `Exclude` or `Include`.
+
+In every case there are four types of comparators you can use to compare your chosen field to `expectationValue`:
+
+* `isValue` - checking if the `field` is matching the `value`
+* `inValues` - any of the `values` has a match with the `field`
+* `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+
+For further information please check the [predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature").
+ 
+##### 8.4 limit
+This is an optional parameter of the `recommendProducts` method.
+
+You can limit the number of recommended `products` received by defining a limit. 
+This is an optional parameter, by default its value is `5`.
+
+##### 8.5 availabilityZones
+This is an optional parameter of the `recommendProducts` method.
+
+You can personalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
+
+For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
+
+##### 8.6 usage
+The SDK is going to retrieve recommended `products` as result of the `recommendProducts` method
+
+###### Dart
+```csharp
+EMSPredictLogic logic = EMSPredictLogic.Home(["1", "2"]);
+List<EMSPredictFilter> filters = new List<EMSPredictFilter> { EMSPredictFilter.ExcludeIsValue("field", "value") };
+int limit = 3;
+string availabilityZone = "en";
+var result = await Emarsys.Predict.RecommendProducts(logic, filters, limit, availabilityZone);
+```
+
+#### 9. trackRecommendationClick
+The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+
+###### Dart
+```csharp
+Emarsys.Predict.TrackRecommendationClick(RecommendedProduct);
+```
+
+### Data flows in the plugin
+Using this MAUI binding means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
+In addition, when the `Emarsys.Setup` method is called, the MAUI binding will submit an Emarsys custom event reporting that the setup was called from MAUI.
