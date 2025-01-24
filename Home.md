@@ -355,7 +355,6 @@ Emarsys.InApp.SetEventHandler((eventName, payload) =>
 
 In-App message that takes place in the application's view hierarchy. Multiple inline In-App components are allowed on one screen.
 
-#### 3.2.1 ems:InlineInAppView
 To use the `InlineInAppView` control from the Emarsys binding, include the namespace in your XAML file by adding the following line:
 ```xml
 xmlns:ems="clr-namespace:EmarsysBinding;assembly=Emarsys.Binding"
@@ -369,7 +368,6 @@ Add the following XAML code to display the `InlineInAppView` control within your
   HeightRequest="0" />
 ```
 
-#### 3.2.2 ConfigureMauiHandlers
 Use `ConfigureMauiHandlers` to register custom handlers, like associating `InlineInAppView` with `InlineInAppViewHandler` for platform-specific rendering in the project's `MauiProgram.cs` file.
 ```csharp
 .ConfigureMauiHandlers(handlers =>
@@ -378,14 +376,14 @@ Use `ConfigureMauiHandlers` to register custom handlers, like associating `Inlin
 });
 ```
 
-#### 3.2.3 Load In-App
+#### 3.2.1 Load In-App
 In order to load the inline in-app, `LoadInApp` must be called with the corresponding viewId.
 
 ```csharp
 inlineInAppView.LoadInApp("view-id");
 ```
 
-#### 3.2.4 Inline In-App Event Handler
+#### 3.2.2 Inline In-App Event Handler
 In order to react to an event triggered by inline in-app message, you should set the inline inapp event handler.
 ```csharp
 inlineInAppView.SetEventHandler((eventName, payload) =>
@@ -395,7 +393,7 @@ inlineInAppView.SetEventHandler((eventName, payload) =>
 });
 ```
 
-#### 3.2.5 Inline In-App Completion Listener
+#### 3.2.3 Inline In-App Completion Listener
 In order to react to an event triggered by inline load completion, you should set the inline inapp completion listener.
 ```csharp
 inlineInAppView.SetCompletionListener((error) =>
@@ -411,7 +409,7 @@ inlineInAppView.SetCompletionListener((error) =>
 });
 ```
 
-#### 3.2.6 Inline In-App Close Listener
+#### 3.2.4 Inline In-App Close Listener
 In order to react to an event triggered by inline closed, you should set the inline inapp close listener.
 ```csharp
 inlineInAppView.SetCloseListener(() =>
