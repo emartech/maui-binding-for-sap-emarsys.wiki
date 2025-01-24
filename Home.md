@@ -480,7 +480,7 @@ else
   Utils.LogResult("FetchMessages", null, $"{messages.Count} messages found");
 }
 ```
-### 2 AddTag
+#### 2 AddTag
 To label a message with a tag, you can use `AddTag` method. (for example: "READ", "SEEN" etc)
 
 ```csharp
