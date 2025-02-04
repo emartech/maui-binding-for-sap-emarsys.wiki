@@ -550,11 +550,11 @@ if (results.Error != null)
 }
 else
 {
-  Utils.LogResult("FetchMessages", null, $"{messages.Count} messages found");
+  Utils.LogResult("FetchMessages", null, $"{results.Messages.Count} messages found");
 }
 ```
 #### 4.2 AddTag
-To label a message with a tag, you can use `AddTag` method. (for example: "READ", "SEEN" etc)
+To label a message with a tag, you can use `AddTag` method. (for example: "seen", "opened" etc)
 
 ```csharp
 var tag = "seen";
@@ -776,8 +776,8 @@ The currently supported logics are:
 * `CATEGORY` - based on `categoryPath`
 * `ALSO_BOUGHT` - based on `itemViewId`
 * `POPULAR` - based on `categoryPath`
-* `PERSONAL` - based on current browsing and activity
-* `HOME` - based on most recent browsing behaviour
+* `PERSONAL` - based on current browsing and activity, supports `variants`
+* `HOME` - based on most recent browsing behaviour, supports `variants`
 
 > __`Note`__
 >  
@@ -785,10 +785,7 @@ The currently supported logics are:
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 
-#### 7.8.2 variants
-Variants are used by the `HOME` and `PERSONAL` logic types. By adding a list of Strings used as suffixes to logic names, recommendations are grouped by the variants provided.
-
-#### 7.8.3 filters
+#### 7.8.2 filters
 This is an optional parameter of the `RecommendProducts` method.
 
 You can filter product recommendations with the SDK by building `RecommendationFilters`. 
@@ -796,27 +793,27 @@ There are two types of filters: `Exclude` or `Include`.
 
 In every case there are four types of comparators you can use to compare your chosen field to `expectationValue`:
 
-* `isValue` - checking if the `field` is matching the `value`
-* `inValues` - any of the `values` has a match with the `field`
-* `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
-* `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `IsValue` - checking if the `field` is matching the `value`
+* `InValues` - any of the `values` has a match with the `field`
+* `HasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `OverlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 
 For further information please check the [predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature").
  
-#### 7.8.4 limit
+#### 7.8.3 limit
 This is an optional parameter of the `recommendProducts` method.
 
 You can limit the number of recommended `products` received by defining a limit. 
 This is an optional parameter, by default its value is `5`.
 
-#### 7.8.5 availabilityZones
+#### 7.8.4 availabilityZones
 This is an optional parameter of the `recommendProducts` method.
 
 You can personalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
 
 For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
 
-#### 7.8.6 Usage
+#### 7.8.5 Usage
 The SDK is going to retrieve recommended `products` as result of the `recommendProducts` method
 
 ```csharp
