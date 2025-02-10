@@ -94,7 +94,7 @@ As this Binding uses the respective Emarsys iOS and Emarsys Android SDK, their r
 Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
 
 To be able to use the SDK in your project import the Emarsys binding like in the following example
-```cshap
+```csharp
 using EmarsysBinding;
 ```
 ### iOS
