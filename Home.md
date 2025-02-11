@@ -6,11 +6,11 @@
   - [Android](#android)
   - [iOS](#ios)
 - [1. First Steps](#1-first-steps)
-  - [1.1 Init](#11-init)
-  - [1.2 SetContact](#12-setcontact)
-  - [1.3 ClearContact](#13-clearcontact)
-  - [1.4 TrackCustom Event](#14-trackcustomevent)
-  - [1.5 EventHandler](#15-eventhandler)
+  - [1.1 ProjectReference](#11-projectreference)
+  - [1.2 Init](#12-init)
+  - [1.3 SetContact](#13-setcontact)
+  - [1.4 ClearContact](#14-clearcontact)
+  - [1.5 TrackCustomEvent](#15-trackcustomevent)
 - [2. Push Notifications](#2-push-notifications)
   - [2.1 SetPushToken](#21-setpushtoken)
   - [2.2 ClearPushToken](#22-clearpushtoken)
@@ -90,7 +90,18 @@ As this Binding uses the respective Emarsys iOS and Emarsys Android SDK, their r
 
 ## 1. First steps
 
-### 1.1 Init
+### 1.1 ProjectReference
+To make the Emarsys SDK binding available for your project, you have to open the project's `.csproj` file and add the `ProjectReference` for the Emarsys Binding project.
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="..\common\Public\Emarsys.Binding.csproj" />
+</ItemGroup>
+```
+
+If your project is targeted for frameworks other than Android and iOS, make sure to add the condition for the reference `Condition="$(TargetFramework.Contains('android') || TargetFramework.Contains('ios'))"`.
+
+### 1.2 Init
 Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
 
 To be able to use the SDK in your project import the Emarsys binding like in the following example
@@ -183,7 +194,7 @@ public override void OnCreate()
 }
 ```
 
-### 1.2 SetContact
+### 1.3 SetContact
 
 **The contact field ID should not be set to `3` (email). In order to prevent your customers' personal data (PII) from being stored in our cloud infrastructure, we require the use of unique, non-guessable and immutable contact identifiers. Customer IDs are considered secure. Salted email hash is no longer supported for new Mobile Engage implementations. To make sure the behavioural tracking is cross-devices (i.e. mobile and web), the Web Extend contact ID should also use Customer ID and match that used on mobile.**
 
@@ -195,7 +206,7 @@ string contactFieldValue = "123ABC";
 var error = await Emarsys.SetContact(contactFieldId, contactFieldValue);
 ```
 
-### 1.3 ClearContact
+### 1.4 ClearContact
 
 Calling this method will end the connection between the currently set contact and Emarsys through the SDK. Calling this method will not remove the contact from Emarsys systems. It will only change the current identified contact to an anonymous one.
 
@@ -207,7 +218,7 @@ Calling this method will end the connection between the currently set contact an
 var error = await Emarsys.ClearContact();
 ```
 
-### 1.4 TrackCustomEvent
+### 1.5 TrackCustomEvent
 
 If you want to track custom events, the `TrackCustomEvent` method should be used, where the `eventName` parameter is required, but the `eventAttributes` is optional.
 
