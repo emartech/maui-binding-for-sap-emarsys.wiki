@@ -275,7 +275,7 @@ var error = await Emarsys.Push.GetPushToken();
 
 Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
 
-1. Create a notification extension target
+1. Create a Notification Service Extension project
 2. Reference to Emarsys Binding project
 ```xml
 <ItemGroup>
