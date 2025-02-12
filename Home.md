@@ -99,13 +99,15 @@ To make the Emarsys SDK binding available for your project, you have to open the
 </ItemGroup>
 ```
 
-If your project is targeted for frameworks other than Android and iOS, make sure to add the condition for the reference `Condition="$(TargetFramework.Contains('android') || TargetFramework.Contains('ios'))"`.
+If your project is targeted for frameworks other than Android and iOS, make sure to add the condition for the reference `Condition="$(TargetFramework.Contains('android')) Or $(TargetFramework.Contains('ios'))"`.
 
 ### 1.2 Init
 Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
 
-To be able to use the SDK in your project import the Emarsys binding like in the following example
+To be able to use the SDK in your project import the Emarsys binding _inside_ your project namespace like in the following example
 ```csharp
+namespace MyMAUIApp;
+
 using EmarsysBinding;
 ```
 ### iOS
