@@ -109,6 +109,7 @@ To be able to use the SDK in your project import the Emarsys binding _inside_ yo
 namespace MyMAUIApp;
 
 using EmarsysBinding;
+using EmarsysBinding.Model;
 ```
 ### iOS
 The SDK initialisation should be done in `FinishedLaunching` in `AppDelegate.cs`.
