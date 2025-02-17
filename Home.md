@@ -101,9 +101,6 @@ To make the Emarsys SDK binding available for your project, you have to open the
 
 If your project is targeted for frameworks other than Android and iOS, make sure to add the condition for the reference `Condition="$(TargetFramework.Contains('android')) Or $(TargetFramework.Contains('ios'))"`.
 
-### 1.2 Init
-Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
-
 To be able to use the SDK in your project import the Emarsys binding _inside_ your project namespace like in the following example
 ```csharp
 namespace MyMAUIApp;
@@ -111,6 +108,10 @@ namespace MyMAUIApp;
 using EmarsysBinding;
 using EmarsysBinding.Model;
 ```
+
+### 1.2 Init
+Emarsys setup should be implemented in the native mobile to ensure `Setup` method is the first thing to be called. 
+
 ### iOS
 The SDK initialisation should be done in `FinishedLaunching` in `AppDelegate.cs`.
 ```csharp
@@ -500,9 +501,9 @@ Emarsys.InApp.SetOnEventActionEventHandler((context, eventName, payload) =>
 
 ## 4. Inbox
 
-User centric inbox solution. Emarsys SDK provides an `EMSMessage` named model class to make Inbox information easily accessible.
+User centric inbox solution. Emarsys SDK provides an `Message` named model class to make Inbox information easily accessible.
 ```csharp
-public class EMSMessage
+public class Message
 {
   public string Id { get; set; }
   public string CampaignId { get; set; }
@@ -515,14 +516,14 @@ public class EMSMessage
   public int? ExpiresAt { get; set; }
   public List<string>? Tags { get; set; }
   public Dictionary<string, object>? Properties { get; set; }
-  public List<EMSActionModel>? Actions { get; set; }
+  public List<ActionModel>? Actions { get; set; }
 }
 ```
 
 The following action types are supported:
 * App event action
 ```csharp
-public class EMSAppEventActionModel
+public class AppEventActionModel
 {
   public string Id { get; set; }
   public string Title { get; set; }
@@ -533,7 +534,7 @@ public class EMSAppEventActionModel
 ```
 * Custom event action
 ```csharp
-public class EMSCustomEventActionModel
+public class CustomEventActionModel
 {
   public string Id { get; set; }
   public string Title { get; set; }
@@ -544,7 +545,7 @@ public class EMSCustomEventActionModel
 ```
 * Open External URL event action
 ```csharp
-public class EMSOpenExternalUrlActionModel
+public class OpenExternalUrlActionModel
 {
   public string Id { get; set; }
   public string Title { get; set; }
@@ -720,10 +721,10 @@ To use the Predict functionality you have to setup your `merchantId` during the 
 When you want to track the cart items in the basket, you can call the `TrackCart` method with a list of `CartItems`. `CartItem` is an interface that can be used in your application for your own `CartItems` and then simply use the same items with the SDK.
 
 ```csharp
-List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
+List<CartItem> items = new List<CartItem>
 {
-  new EMSPredictCartItem("item1", 1.1, 1.0),
-  new EMSPredictCartItem("item2", 2.2, 2.0)
+  new CartItem("item1", 1.1, 1.0),
+  new CartItem("item2", 2.2, 2.0)
 };
 Emarsys.Predict.TrackCart(items);
 ```
@@ -733,10 +734,10 @@ To report a purchase event, you should call `TrackPurchase` with the items purch
 
 ```csharp
 string orderId = "order1";
-List<EMSPredictCartItem> items = new List<EMSPredictCartItem>
+List<CartItem> items = new List<CartItem>
 {
-  new EMSPredictCartItem("item1", 1.1, 1.0),
-  new EMSPredictCartItem("item2", 2.2, 2.0)
+  new CartItem("item1", 1.1, 1.0),
+  new CartItem("item2", 2.2, 2.0)
 };
 Emarsys.Predict.TrackPurchase(orderId, items);
 ```
@@ -831,8 +832,8 @@ For more information please check the [Emarsys Predict documentation](https://he
 The SDK is going to retrieve recommended `products` as result of the `recommendProducts` method
 
 ```csharp
-EMSPredictLogic logic = EMSPredictLogic.Home(["1", "2"]);
-List<EMSPredictFilter> filters = new List<EMSPredictFilter> { EMSPredictFilter.ExcludeIsValue("field", "value") };
+Logic logic = Logic.Home(["1", "2"]);
+List<Filter> filters = new List<Filter> { Filter.ExcludeIsValue("field", "value") };
 int limit = 3;
 string availabilityZone = "en";
 var result = await Emarsys.Predict.RecommendProducts(logic, filters, limit, availabilityZone);
