@@ -1,7 +1,7 @@
 ## Contents
 
 - [What is the Emarsys SDK](#what-is-the-emarsys-sdk)
-- [Emarsys MAUI Binding](#emarsys-maui-binding)
+- [MAUI binding for SAP Emarsys](#maui-binding-for-sap-emarsys)
 - [Requirements](#requirements)
   - [Android](#android)
   - [iOS](#ios)
@@ -65,12 +65,12 @@
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
 
-## Emarsys MAUI Binding
+## MAUI binding for SAP Emarsys
 > __`Note`__
 >
 > The currently supported platforms are iOS and Android.
 
-The MAUI Binding for SAP Emarsys Customer Engagement is the official plug-in to help integrate Emarsys into your MAUI application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/maui-emarsys-binding/tree/main/sample).
+The MAUI Binding for SAP Emarsys is the official plug-in to help integrate Emarsys into your MAUI application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/maui-binding-for-sap-emarsys/tree/main/sample).
 
 On this page we won't go into details about how the underlying Emarsys SDK works and how the supported features can be used. For more detailed information about the different features, please visit the documentation for the [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
 
@@ -91,11 +91,36 @@ As this Binding uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ## 1. First steps
 
 ### 1.1 ProjectReference
-To make the Emarsys SDK binding available for your project, you have to open the project's `.csproj` file and add the `ProjectReference` for the Emarsys Binding project.
+MAUI Binding for SAP Emarsys is now available on GitHub Packages.
 
+https://github.com/emartech/maui-binding-for-sap-emarsys/pkgs/nuget/Maui.Binding.SAP.Emarsys
+
+Create or update the `nuget.config` file, and add the following configuration.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="github" value="https://nuget.pkg.github.com/emartech/index.json" />
+  </packageSources>
+  <packageSourceCredentials>
+    <github>
+      <add key="Username" value="YOUR_GITHUB_USERNAME" />
+      <add key="ClearTextPassword" value="YOUR_PERSONAL_ACCESS_TOKEN" />
+    </github>
+  </packageSourceCredentials>
+</configuration>
+```
+Please refer to [GitHub Packages doc](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-with-a-personal-access-token) for more detail.
+
+Then add the package with dotnet command.
+```
+dotnet add package Maui.Binding.SAP.Emarsys
+```
+
+Or open the project's `.csproj` file and add the `ProjectReference`.
 ```xml
 <ItemGroup>
-  <ProjectReference Include="..\common\Public\Emarsys.Binding.csproj" />
+  <PackageReference Include="Maui.Binding.SAP.Emarsys" Version="0.0.1" />
 </ItemGroup>
 ```
 
@@ -280,11 +305,9 @@ var error = await Emarsys.Push.GetPushToken();
 Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
 
 1. Create a Notification Service Extension project
-2. Reference to Emarsys Binding project
-```xml
-<ItemGroup>
-  <ProjectReference Include="..\common\Public\Emarsys.Binding.csproj" />
-</ItemGroup>
+2. Add the Maui.Binding.SAP.Emarsys package
+```
+dotnet add package Maui.Binding.SAP.Emarsys
 ```
 3. Import Emarsys Binding
 ```csharp
@@ -701,7 +724,7 @@ Emarsys.Config.GetSdkVersion();
 ### 6.9 GetMauiBindingVersion
 > __`Note`__
 > 
-> This isn't the native Emarsys SDK version.
+> This is not the native Emarsys SDK version.
 
 Provides the actual `mauiBindingVersion`.
 ```csharp
