@@ -70,7 +70,7 @@ The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightf
 >
 > The currently supported platforms are iOS and Android.
 
-The MAUI Binding for SAP Emarsys is the official plug-in to help integrate Emarsys into your MAUI application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/maui-binding-for-sap-emarsys/tree/main/sample).
+The MAUI Binding for SAP Emarsys is the official binding to help integrate SAP Emarsys into your MAUI application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/maui-binding-for-sap-emarsys/tree/main/sample).
 
 On this page we won't go into details about how the underlying Emarsys SDK works and how the supported features can be used. For more detailed information about the different features, please visit the documentation for the [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
 
