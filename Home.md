@@ -186,7 +186,7 @@ Add the `GoogleServicesJson` tag in the app's `.csprojec` file.
 
 #### Messaging service
 
-When the push token arrives from Firebase, we need to set it using `Emarsys.Push.SetPushToken()`. The recommended way of using the Android SDK is to enable the SDK to handle `SetPushToken automatically` and `TrackMessageOpen` calls for you, please register the service in your `/Android/AndroidManifest.xml` file inside the `</application>` tag.
+When the push token arrives from Firebase, we need to set it using `Emarsys.Push.SetPushToken()`. The recommended way of using the Android SDK is to enable the SDK to handle `SetPushToken automatically` and `TrackMessageOpen` calls for you, please register the service in your `/Android/AndroidManifest.xml` file inside the `<application>` tag.
 
 ```xml
 <service android:name="com.emarsys.service.EmarsysFirebaseMessagingService" android:exported="false">
